@@ -1093,6 +1093,9 @@ public final class UtilProperties implements Serializable {
         @Override
         public boolean containsKey(String key) {
             // Avoids ResourceBundle.handleKeySet, which copies and retains every key of each bundle
+            if (properties == null) {
+                return super.containsKey(key);
+            }
             return properties.containsKey(key) || (parent != null && parent.containsKey(key));
         }
 
