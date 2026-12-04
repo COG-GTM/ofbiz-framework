@@ -234,18 +234,10 @@ public class ResourceBundleMapWrapper implements Map<String, Object>, Serializab
                 if (topLevelMap.containsKey(arg0)) {
                     return true;
                 }
-            } else {
-                try {
-                    //the following will just be executed to check if arg0 is null,
-                    //if so the thrown exception will be caught, if not true will be returned
-                    this.resourceBundle.getObject((String) arg0);
-                    return true;
-                } catch (NullPointerException e) {
-                    // happens when arg0 is null
-                } catch (MissingResourceException e) {
-                    // nope, not found... nothing, will automatically return
-                    // false below
-                }
+            } else if (arg0 != null) {
+                // ResourceBundle.containsKey checks parent bundles like getObject, without
+                // building a MissingResourceException for every miss
+                return this.resourceBundle.containsKey((String) arg0);
             }
             return false;
         }
