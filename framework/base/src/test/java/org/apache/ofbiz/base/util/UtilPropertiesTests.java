@@ -19,6 +19,7 @@
 package org.apache.ofbiz.base.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -63,6 +64,20 @@ public class UtilPropertiesTests {
         assertTrue(!result.isEmpty());
         assertEquals(1, result.size());
         assertEquals("Key Value", result.getProperty("PropertyKey"));
+    }
+
+    @Test
+    public void utilResourceBundleContainsKeyChecksParentBundles() {
+        Properties parentProps = new Properties();
+        parentProps.setProperty("ParentLabel", "parent");
+        Properties childProps = new Properties();
+        childProps.setProperty("ChildLabel", "child");
+        UtilProperties.UtilResourceBundle parent = new UtilProperties.UtilResourceBundle(parentProps, Locale.ENGLISH, null);
+        UtilProperties.UtilResourceBundle child = new UtilProperties.UtilResourceBundle(childProps, locale, parent);
+        assertTrue(child.containsKey("ChildLabel"));
+        assertTrue(child.containsKey("ParentLabel"));
+        assertFalse(child.containsKey("MissingLabel"));
+        assertFalse(parent.containsKey("ChildLabel"));
     }
 
     private Properties xmlToProperties(String separator) throws IOException {
